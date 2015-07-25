@@ -13,7 +13,7 @@ En Angular intento seguir siempre una estructura de ficheros bastante simple
 
 Esto me permite una mayor escalabilidad ya que únicamente tengo que añadir el módulo que quiera a la carpeta correspondiente, con sus elementos e inyectarlo. También es una forma lógica y entendible de tener los elementos para mejorar el mantenimiento. Cada carpeta varía su contenido, pero una estructura común es tener el controlador y la vista o el modelo. También se puede guardar el scss en caso de que por ejemplo sea una ventana modal o algún componente con un estilo muy específico y que queramos reutilizar.
 
-Unos poquitos snippets de código:
+Unos snippets de código:
 ```html
 <!DOCTYPE html>
 <html lang="en" ng-app="awesomeWebApp">
