@@ -178,7 +178,7 @@ Now a pure Angular code:
     }]);
 
 
-    /* This code was an initial aproximation, and did not work as well as I thought. Theorically It should work but, at the end of the day, the elements did not load correctly the theme in the final elements 
+    /* This code was an initial aproximation, and did not work as well as I thought. Theoretically It should work but, at the end of the day, the elements did not load correctly the theme in the final elements 
 
    Also, this is an old code and some stuff that I did here probably in this moment I would do it differently. For example, to load the values of the theme now I would modularize the view in a lot of directives with isolated scopes:*/
 
@@ -189,9 +189,9 @@ Now a pure Angular code:
   <div class="wrapper-cool-text uppercase bold center active" ng-style="vm.style.mainText">...</div>
 
     /*
-    * With this directive i assure that the theme si loaded
+    * With this directive I assure that the theme is loaded
     * at the end of the theme, when the rest of the DOM elements
-    * are finished generating
+    * are finished it's generation
     */
     app.directive('theme', [function() {
       return {
@@ -301,6 +301,7 @@ This is old, but I think is interesting as a way to see how I code pure JS. I te
    return 0;
   }
 
+  var bar = new foo();
 }());
 ```
 
@@ -436,7 +437,9 @@ class ExcelController extends Controller {
     }
 ```
 # iOS
-## Generate a login petition and save the received elements. This is an old one, and now I would code Swift instead of Objective-C, because of it's simplicity, power, speed and security (I've done a course at TeamTreehouse about Swift but I've not used in any commercial project)
+## Generate a login petition and save the received elements. 
+
+This is an old one, and now I would code Swift instead of Objective-C, because of it's simplicity, power, speed and security (I've done a course at TeamTreehouse about Swift but I've not used in any commercial project)
 
 ```objective-c
 - (NSMutableURLRequest*)GenerateRequest: (NSString *) Url : (NSString *) Post {
