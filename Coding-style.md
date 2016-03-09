@@ -1,19 +1,20 @@
-Bueno, aquí voy a explicar un poco mis metodologías de trabajo y mi forma de codificar
+Here I'm going to explain a bit my work methodologies and my coding style
+
 # Javascript/Angular
 
-En Angular intento seguir siempre una estructura de ficheros bastante simple
+When I code Angular, I always try to follow a simple folders structure
 * Assets
-  * Aquí guardo los elementos externos y el código de la parte de cliente. Por ejemplo, bower_components, css, plugins de jquery... 
+  * This is for the external elements and the client-side code. E.g., bower_components, css, jQuery plugins...
 * Components
-  * Aquí guardo los módulos que son específicos para una tarea y que no se van a reutilizar. Ejemplo: si estamos haciendo una aplicación que muestra una lista de tareas pendientes, aquí vendría el módulo que carga esa lista y la trabaja.
+  * Here I save the specific modules for a particular task, and the less reusable ones. E.g. If we are doing an app to show our remaining tasks, here goes the module that loads the list and work with it.
 * Shared
-  * En cambio, aquí vienen los elementos que se van a reutilizar en otras vistas. Por ejemplo, la sidebar, la topbar, ventanas modales, etc.
-* App: el módulo de la app, donde se inyectan el resto de dependencias. 
-* Index: la página inicial sobre la que se trabaja
+  * This folder is for the reusable elements in other views. E.g. The sidebar directive, the topbar directive, modal views service...
+* App: the main module of the app, where the dependencies are injected.
+* Index: the main view of the app.
 
-Esto me permite una mayor escalabilidad ya que únicamente tengo que añadir el módulo que quiera a la carpeta correspondiente, con sus elementos e inyectarlo. También es una forma lógica y entendible de tener los elementos para mejorar el mantenimiento. Cada carpeta varía su contenido, pero una estructura común es tener el controlador y la vista o el modelo. También se puede guardar el scss en caso de que por ejemplo sea una ventana modal o algún componente con un estilo muy específico y que queramos reutilizar.
+Why I do this? Because I get more scalability and the only thing I need to do when the project needs to be extended is to add a module to the correct folder with his elements (styles and other components) and inject it.  Also, is a logic and comprehensible way to have the elements stored to improve the maintenance. Every single folder have different contents but the main structure is to have the controller and the view or model.
 
-Unos snippets de código:
+Some code snippets:
 ```html
 <!DOCTYPE html>
 <html lang="en" ng-app="awesomeWebApp">
@@ -21,7 +22,7 @@ Unos snippets de código:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     ...
-    <-- Meta etiquetas varias -->
+    <-- Meta tags -->
 
     <title>World Domination Management WebApp</title>
 
@@ -30,33 +31,33 @@ Unos snippets de código:
     <!--external css-->
     <link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet" />
 
-    <!-- Estilos personalizados -->
+    <!-- Custom styles -->
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/style-responsive.css" rel="stylesheet">
 
-    <!-- Compatibilidad con navegadores antiguos, esto por defecto te lo pone Initalizr, una herramienta que me encanta usar para tener una base de código bien estructurada en html --> 
+    <!-- Older browsers compatibility --> 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
 
-    <!-- Angular y jQuery -->
+    <!-- Angular and jQuery (if necessary, but I prefer to use just Angular functions and jQuery Lite) -->
     <script src="assets/js/jquery.js"></script>
     <script src="assets/bower_components/angular/angular.min.js"></script>
   </head>
 
-  <!-- En este caso, uso una directiva de tipo atributo llamada theme para cargar dinámicamente temas, luego adjunto un poco de código para ver cómo estructuro las directivas -->
+  <!-- In this case, I use an attribute directive called theme to load dynamically themes, and then I add some code to see how the directives are structured -->
   <body theme>
-    <!-- Se añade una precarga de la web -->
+    <!-- Web preload -->
     <div id="loader-wrapper">
         <div id="loader"></div>
         <div class="loader-section section-left"></div>
         <div class="loader-section section-right"></div>
     </div>
-    <!-- Fin de la precarga -->
+    <!-- End of the preload -->
 
-  <!-- Las directivas que componen el núcleo de la app -->
+  <!-- The core directives of the app -->
   <section id="container">
       <topbar></topbar>
       <sidebar></sidebar>
@@ -69,12 +70,12 @@ Unos snippets de código:
       <bottombar></bottombar>
   </section>
 
-    <!-- Aquí viene el js, al final para optimizar la carga. Tengo pendiente aprender a usar RequireJS -->
+    <!-- Javascript code. TODO: learn RequireJS to optimize the loading performance of this components -->
     <script src="assets/js/bootstrap.min.js"></script>
     <script class="include" type="text/javascript" src="assets/js/jquery.xxx.1.5.js"></script>
     <script src="assets/js/jquery.scrollTo.min.js"></script>
 
-    <!-- Los controladores de la app -->
+    <!-- Main controllers -->
     <script src="app.js"></script>
     <script src="assets/bower_components/ngBlabla/src/blabla.js"></script>
     <script src="assets/bower_components/ngUtil/util.js"></script>
@@ -82,17 +83,17 @@ Unos snippets de código:
     <script src="shared/storageService/storageService.js"></script>
     <script src="shared/themes/themesLoaderController.js"></script>
 
-    <!-- Los charts y el contorlador -->
+    <!-- Charts and controller -->
     <script src="assets/js/stats/stats.min.js"></script>
     <script src="components/stats/statsController.js"></script>
     <script src="shared/sidebar/sidebarController.js"></script>
     <script src="shared/topbar/topbarController.js"></script>
     <script src="shared/bottombar/bottombarController.js"></script>
 
-    <!-- Algunos scripts comunes para la página, por ejemplo, meter parámetros en chartist, inicializar nicecrolljs... -->
+    <!-- Some common scripts of the page, E.g. add parameters to chartlist, initialize nicescroll.js... -->
     <script src="assets/js/common-scripts.js"></script>
 
-    <!-- En este caso, aquí controlo la precarga, es un caso muy concreto que lo requiere -->
+    <!-- In this case, here i control the preload, this is an specific case -->
     <script>
     $(document).ready(function() {
     	setTimeout(function(){
@@ -104,25 +105,37 @@ Unos snippets de código:
   </body>
 </html>
 ```
-Ahora un ejemplo de código puro Angular: 
+NOTE: this is a develop code. In production I will compress all the controllers, modules, styles, etc. and uglify them, the views to the template cache...
+
+Now a pure Angular code: 
 
 ```javascript
 /*
-  Con este controlador se actualizan los colores del tema de la página
-  a los especificados por el cliente
+  With this controller, the colors of the page theme are updated as 
+  specified by the user
 */
 (function(){
     var app = angular.module("Themes", ["StorageService"]);
 
     app.controller("ThemesController", ["StorageManager", "$scope", function(StorageManager, $scope){
-      /* Para optimizar la carga de contenido entre páginas, decidí usar un módulo que encontré que se llamaba ngStorage y me creé un servicio para mejorar su mantenibilidad. Su sintaxis era 100% angular (ej. $sessionStorage.foo = "" y bar = $sessionStorage.foo para recuperar, pero de esta forma para gente que tenga que tocar este código y no haya visto cómo funciona este módulo, es muy sencillo ya que simplemente son gets y sets de los atributos que yo haya decidido guardar y cargar. */
+      /* To optimize the content load between pages, I decided to use a module called ngStorage and I created a service to improve it maintenance. This is an old code, but now I always try to avoid to use $scope and always tend to use "controller as" and a view model (vm) to set the attributes and other stuff, always using the angular way notation. E.g:
+
+     var vm = this;
+     vm.foo = 'bar';
+     vm.someCoolFunction = myCoolFunction;
+
+     function myCoolFunction() {
+       ...
+       return 0;
+     }
+ */
 
       this.titleColor = StorageManager.loadTitleColor();
       this.backgroundColor = StorageManager.loadBackgroundColor();
       this.sidebarColor = StorageManager.loadSidebarColor();
 
       /*
-        Defino un json con los atributos del tema
+        Define the js object with the properties of the theme
       */
       $scope.json = {
             "theme": [
@@ -145,11 +158,11 @@ Ahora un ejemplo de código puro Angular:
           ]
       };
 
-      /* En este caso de abajo lo acabé haciendo de una forma más artesanal, ya que el algoritmo de carga de directivas de Angular me impedía cargar correctamente los temas de forma dinámica, ya que algunas vistas no se habían cargado para cuando se ejecutaba este método, incluso ajustando su priority a MIN_SAFE_INTEGER */
+      /* In this case, I did it in a more traditional way, because the algorithm that uses Angular to load directives didn't able me to load correctly the themes dynamically, and some views wasn't loaded when this method was executed */
 
       /*
-      *  Asigna los valores del tema dado un json con n elementos
-      *  @param json el json con los elementos y sus respectivos colores a editar
+      *  Assign the values of a theme with a given json. 
+      *  @param json The json with the elements and the colors to edit
       */
       $scope.assignValues = function(){
         var style = "<style>"
@@ -165,12 +178,20 @@ Ahora un ejemplo de código puro Angular:
     }]);
 
 
-    /* Este código es una aproximación inicial, no terminó de funcionar del todo bien. A nivel teórico debería funcionar, pero en la practica todavía no cargaba el tema en los elementos que se generaban al final */
+    /* This code was an initial aproximation, and did not work as well as I thought. Theoretically It should work but, at the end of the day, the elements did not load correctly the theme in the final elements 
+
+   Also, this is an old code and some stuff that I did here probably in this moment I would do it differently. For example, to load the values of the theme now I would modularize the view in a lot of directives with isolated scopes:*/
+
+  <custom-element custom-style="data.customStyles.customElement"></custom-element> 
+
+/* and in the view, I would use a ng-style to add the styles in the element. Example: */
+
+  <div class="wrapper-cool-text uppercase bold center active" ng-style="vm.style.mainText">...</div>
 
     /*
-    * Con esta directiva me aseguro de que se carga
-    * siempre al final el tema, cuando el resto de elementos
-    * del DOM se han generado
+    * With this directive I assure that the theme is loaded
+    * at the end of the theme, when the rest of the DOM elements
+    * are finished it's generation
     */
     app.directive('theme', [function() {
       return {
@@ -182,36 +203,111 @@ Ahora un ejemplo de código puro Angular:
         }
       };
     }]);
+
+   /* Of course, now I declare the directives on other way. I always tend to follow the good practices of an Angular Guru like John Papa to improve my conding -> https://github.com/johnpapa/angular-styleguide . An example: */
+
+(function() {
+    'use strict';
+
+    angular
+        .module('module')
+        .directive('directive', directive);
+
+    /* @ngInject */
+    function directive() {
+        var directive = {
+            restrict: 'EA',
+            templateUrl: 'templateUrl',
+            scope: {
+            },
+            link: linkFunc,
+            controller: Controller,
+            controllerAs: 'vm',
+            bindToController: true
+        };
+
+        return directive;
+
+        function linkFunc(scope, el, attr, ctrl) {
+
+        }
+    }
+
+    Controller.$inject = ['dependencies'];
+
+    /* @ngInject */
+    function Controller(dependencies) {
+        var vm = this;
+
+        activate();
+
+        function activate() {
+
+        }
+    }
+})();
+
+  /* Maybe seems too hard to remember or so strange, but I use Atom as my main IDE and I've this declaration and other elements, such Controller, as snippet. For me, the hardest part is typing 'ngDir', and it's done :3 */
 })();
 
 ```
 
-Y bueno, un trozo de código de unos test que hice en Test Dome (esto es javascript puro). El ejercicio consistía en introducir una fecha con un formato y alterar su orden. Hice unos cuantos, pero tampoco quiero explayarme demasiado en js.
+This is a code snippet of a test I did on TestDome (pure JS). The exercise was about introducing a date and with a format and modify it's order.
 
 ```javascript
 function formatDate(userDate) {
    // format from M/D/YYYY to YYYYMMDD
-  var date = [];
+  var date = [],
+      strLength = userDate.length,
+      convertedDate = "";
+
   date = userDate.split("/", 3);
-  var strLength = userDate.length;
-  var convertedDate = "";
   convertedDate += date[2];
-  if(date[0].length == 1)
+
+  if(date[0].length == 1) {
 	convertedDate += "0" + date[0];
-  else if(date[0].length == 2)
+  }
+  else if(date[0].length == 2) {
     convertedDate += date[0];
-  
-  if(date[1].length == 1)
-	convertedDate += "0" + date[1];
-  else if(date[1].length == 2)
+  }
+
+  if(date[1].length == 1) {
+    convertedDate += "0" + date[1];
+  }
+  else if(date[1].length == 2) {
     convertedDate += date[1];
-  
+  }
+
   return convertedDate;
 }
 ```
+
+This is old, but I think is interesting as a way to see how I code pure JS. I tend to enclosure every if-else function, because is more clear than the if(true) myFunction(); else otherFunction(); when I have a lot of statements. Also, I'm currently trying to adapt my JS to the standard style (https://github.com/feross/standard). Finally, my way of work with every JS module could be the following:
+
+```javascript
+(function() {
+  var foo = foo;
+
+  function foo() {
+    var vm = this;
+    vm.bar = null;
+    vm.yo = 'Hey';
+  };
+
+  foo.prototype.niceFunction = niceFunction;
+
+  function niceFunction(elem, params) {
+   ...
+   return 0;
+  }
+
+  var bar = new foo();
+}());
+```
+
 # PHP/Laravel
 
-Un pedacito de php puro, también de Test Dome y luego un poco de laravel. Aquí la arquitectura es mvc al 100%, y no te deja mucho margen a la imaginación.
+I'm going to add a snippet of pure PHP and a Laravel snippet. The architecture in the last case is 100% MVC.
 
 ## PHP
 
@@ -240,7 +336,7 @@ return self::check($str);
 ```
 
 ## Laravel
-### En este caso es crear un excel con algunos usuarios la bdd
+### This is for creating an excel with some users from the DB
 
 ```php
 <?php
@@ -249,8 +345,8 @@ class ExcelController extends Controller {
 
   public function makeExcel() {
 
-    //Dado un array con las columnas que se quiere exportar el excel,
-    //Se hace la consulta
+    //With an array given with the colums to use in the excel,
+    //The query is made
     $columns = array(
       'worldDominationTable.id',
       'worldDominationTable.name',
@@ -258,7 +354,7 @@ class ExcelController extends Controller {
       'worldDominationTable.email'
     );
 
-    //Si se pasa 1 o más columnas se crea la consulta
+    //If there is one or more colums, the query is created.Si se pasa 1 o más columnas se crea la consulta
     if(sizeof($columns)> 0){
       $select = $columns[0];
       for ($i = 1; $i <sizeof($columns); $i++) {
@@ -270,9 +366,9 @@ class ExcelController extends Controller {
       ->select(DB::raw("$select"))
       ->get();
 
-    //Si la consulta obtiene alguna fila, se crea el excel
+    //If the query gets one or more rows, the excel is created
     if(sizeof($users) > 0){
-      //Se inyectan dependencias
+      //Dependancy injections
       $excel = App::make('excel');
 
       Excel::create('Users', function($excel) use($users, $columnsToShow) {
@@ -280,16 +376,16 @@ class ExcelController extends Controller {
 
           $arrayManager = new ArrayManager();
 
-          //Se obtienen las keys
+          //Get the keys
           $headers = $arrayManager->getKeys($users);
-          //Se crea un array con los usuarios
+          //Get an array with the users
           $excel  = $arrayManager->createArray($headers, $users);
-          //Se crea el excel
+          //Create the excel
           $sheet->fromArray($excel, null, 'A1', true, false);
-          //Se ponen los headers
+          //Set the headers
           $sheet->prependRow(1, $headers);
 
-          //Formato: Helvetica 14px
+          //Format: Helvetica 14px
           $sheet->setStyle(array(
             'font' => array(
             'name'      =>  'Helvetica Neue',
@@ -297,7 +393,7 @@ class ExcelController extends Controller {
             )
           ));
 
-          //El encabezado en negrita
+          //The header in Bold
           $sheet->cells('A1:O1', function($cells) {
             $cells->setFontWeight('bold');
           });
@@ -313,7 +409,7 @@ class ExcelController extends Controller {
 }
 ```
 # Android
-## Un método para filtrar una lista de usuarios
+## Method to filter a list of users
 
 ```java
     public void filter(String charText) throws JSONException {
@@ -341,7 +437,9 @@ class ExcelController extends Controller {
     }
 ```
 # iOS
-## Generar petición para el login y guardar los elementos recibidos
+## Generate a login petition and save the received elements. 
+
+This is an old one, and now I would code Swift instead of Objective-C, because of it's simplicity, power, speed and security (I've done a course at TeamTreehouse about Swift but I've not used in any commercial project)
 
 ```objective-c
 - (NSMutableURLRequest*)GenerateRequest: (NSString *) Url : (NSString *) Post {
@@ -379,9 +477,9 @@ class ExcelController extends Controller {
     [defaults synchronize];
 }
 ```
-# SASS/SCSS
+# Sass/Scss
 
-Me gusta sobre todo crear un partial maestro donde voy cargando todo lo que necesite, y ese es el que le importo en el estilo principal, normalmente style.scss o algo así
+I love to create a master partial where I'm loading everything I need, and this is the one which is imported to the main style, usually style.scss.
 
 ```scss
 //Import the colors and the typefaces
@@ -397,7 +495,7 @@ Me gusta sobre todo crear un partial maestro donde voy cargando todo lo que nece
 @import "stats";
 ```
 
-También me gusta por ejemplo, definir todos los elementos que voy a usar en un partial, y ahí asignarlos como crea conveniente a otra variable que será la que se use en el código. Así puedo gestionar de forma muy rápida cambios en todo el tema, por ejemplo un color. Snippet: 
+Also I like, for example, to define all the elements I'm going to use in a partial, and then assign them to other variable that will be used in the code. Thanks to this, I can manage so fast the changes of the theme, and prevent the inconsistencies of modifying a color or a font-size in the whole project, for example. Snippet: 
 
 ```scss
 $orange: #E8940C;
@@ -406,23 +504,23 @@ $yellow: #CFFF0D;
 $green: #00B233;
 $black: #292a2c;
 
-//Acentos
+//Accents
 $color_accent: $green;
 $color_accent_secondary: $red;
 
-//Títulos
+//Titles
 $color_title: $black;
 $color_title_secondary: $green;
 
-//Barras
+//Bars
 $color_bar_main: $yellow;
 $color_bar_secondary: $orange;
 ```
 
-Y también pongo los mixins que crea conveniente:
+And define the convenient mixins:
 
 ```scss
-//Métodos para aplicar colores
+//Methods to apply colors
 @mixin font-border($font, $border){
     color: $font;
     border-color: $border;
@@ -439,3 +537,5 @@ Y también pongo los mixins que crea conveniente:
     border-color: $border;
 }
 ```
+
+I like to use Bourbon as Sass library, but currently in my job I'm using Compass in a Gulp dependency. Finally, I'm so interested in the BEM architecture for my projects when coding Sass (http://www.sitepoint.com/bem-smacss-advice-from-developers/)
